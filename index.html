@@ -123,65 +123,175 @@ textarea{resize:vertical;min-height:65px}
 
 @media print{
   @page{size:A4 portrait;margin:12mm}
+
   body{background:white!important;color:#222!important}
   body>*:not(#printArea){display:none!important}
+
   #printArea{
-    display:block!important;position:relative!important;width:100%!important;
-    background:white!important;color:#222!important;font-family:Arial,sans-serif;
-    font-size:10px;padding-bottom:20mm;font-weight:normal;
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    background:white!important;
+    color:#222!important;
+    font-family:Arial,sans-serif;
+    font-size:10px;
+    padding-bottom:20mm;
+    font-weight:normal;
   }
+
   #printArea .print-header{
-    display:grid;grid-template-columns:1fr 2fr 1fr;align-items:start;
-    margin-bottom:17px;min-height:48px;
+    display:grid;
+    grid-template-columns:1fr 2fr 1fr;
+    align-items:start;
+    margin-bottom:17px;
+    min-height:48px;
   }
-  #printArea .print-brand{display:flex;align-items:center;gap:6px}
+
+  #printArea .print-brand{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+
   #printArea .print-logo{
-    width:30px;height:30px;border:1.5px solid #701F36;border-radius:7px;
-    display:flex;align-items:center;justify-content:center;color:#701F36;
-    font-size:14px;font-weight:bold;
+    width:30px;
+    height:30px;
+    border:1.5px solid #701F36;
+    border-radius:7px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#701F36;
+    font-size:14px;
+    font-weight:bold;
   }
-  #printArea .print-brand-name{color:#701F36;font-size:9px;font-weight:bold;white-space:nowrap}
+
+  /* WARNA NAMA APLIKASI DI BAGIAN ATAS */
+  #printArea .print-brand-name{
+    color:#a47d2f!important;
+    font-size:9px;
+    font-weight:bold;
+    white-space:nowrap;
+  }
+
   #printArea .print-heading{text-align:center}
-  #printArea .print-heading h2{margin:2px 0 6px;font-size:15px;font-weight:normal;color:#222;white-space:nowrap}
-  #printArea .print-heading p{font-size:10px;margin:3px 0;font-weight:normal}
+  #printArea .print-heading h2{
+    margin:2px 0 6px;
+    font-size:15px;
+    font-weight:normal;
+    color:#222;
+    white-space:nowrap;
+  }
+  #printArea .print-heading p{
+    font-size:10px;
+    margin:3px 0;
+    font-weight:normal;
+  }
+
   #printArea .closing-summary{
-    display:flex;flex-direction:column;gap:5px;
-    margin:0 0 10px;font-size:10px;font-weight:normal;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    margin:0 0 10px;
+    font-size:10px;
+    font-weight:normal;
   }
+
   #printArea .closing-summary .summary-item{
-    display:flex;justify-content:space-between;max-width:280px;
+    display:flex;
+    justify-content:space-between;
+    max-width:280px;
   }
+
   #printArea .closing-summary .summary-label{min-width:125px}
+
   #printArea .closing-summary .summary-balance{
-    border-top:1px solid #aaa;padding-top:5px;margin-top:2px;font-weight:bold;
+    border-top:1px solid #aaa;
+    padding-top:5px;
+    margin-top:2px;
+    font-weight:bold;
   }
-  #printArea table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9.5px;margin-top:0}
-  #printArea th{background:#F2F2F2!important;color:#222!important;font-weight:bold;text-align:left}
+
+  #printArea table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+    font-size:9.5px;
+    margin-top:0;
+  }
+
+  #printArea th{
+    background:#F2F2F2!important;
+    color:#222!important;
+    font-weight:bold;
+    text-align:left;
+  }
+
   #printArea th,#printArea td{
-    border:1px solid #aaa;padding:6px 5px;vertical-align:top;
-    font-weight:normal;line-height:1.35;
+    border:1px solid #aaa;
+    padding:6px 5px;
+    vertical-align:top;
+    font-weight:normal;
+    line-height:1.35;
   }
+
   #printArea th{font-weight:bold}
   #printArea .col-date{width:15%}
   #printArea .col-transaction{width:28%}
   #printArea .col-money{width:18%}
   #printArea .col-balance{width:21%}
   #printArea .text-right{text-align:right}
-  #printArea .print-income{color:#16A34A!important;font-weight:normal!important}
-  #printArea .print-expense{color:#DC2626!important;font-weight:normal!important}
+
+  #printArea .print-income{
+    color:#16A34A!important;
+    font-weight:normal!important;
+  }
+
+  #printArea .print-expense{
+    color:#DC2626!important;
+    font-weight:normal!important;
+  }
+
   #printArea .signature{
-    width:45%;margin:28px 0 0 auto;text-align:center;
-    font-size:10px;line-height:1.5;break-inside:avoid;
+    width:45%;
+    margin:28px 0 0 auto;
+    text-align:center;
+    font-size:10px;
+    line-height:1.5;
+    break-inside:avoid;
   }
+
   #printArea .signature-space{height:58px}
+
   #printArea .signature-name{
-    display:inline-block;min-width:130px;border-bottom:1px solid #777;padding-bottom:2px;
+    display:inline-block;
+    min-width:130px;
+    border-bottom:1px solid #777;
+    padding-bottom:2px;
   }
+
+  /* IDENTITAS APLIKASI DI POJOK KIRI BAWAH */
   #printArea .print-footer{
-    position:fixed;bottom:0;right:0;font-size:9px;color:#999;white-space:nowrap;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:auto;
+    font-size:10px;
+    color:#777;
+    font-weight:normal;
+    white-space:nowrap;
   }
-  #printArea .print-footer strong{color:#a47d2f!important;font-weight:normal}
-  #printArea .print-footer span{color:#999!important;font-weight:normal}
+
+  #printArea .print-footer strong{
+    color:#a47d2f!important;
+    font-weight:normal;
+  }
+
+  #printArea .print-footer span{
+    color:#999!important;
+    font-weight:normal;
+  }
+
   #printArea tr{break-inside:avoid}
 }
 </style>
@@ -817,11 +927,8 @@ function printReport(type){
   const latest=allSorted.length?allSorted[allSorted.length-1].date:"";
   const endDate=to||latest;
 
-  /* Ringkasan dihitung dari transaksi yang masuk dalam laporan */
   const reportTotals=getTotals(visibleList);
 
-  /* Saldo akhir dihitung dari seluruh transaksi sampai batas tanggal laporan.
-     Transaksi yang tersembunyi oleh filter tetap diperhitungkan. */
   let closingBalance=0;
   allSorted.forEach(t=>{
     if(!endDate||t.date<=endDate){
@@ -829,8 +936,6 @@ function printReport(type){
     }
   });
 
-  /* Saldo berjalan tetap menghitung seluruh transaksi secara kronologis.
-     Baris yang tampil mengikuti filter laporan. */
   const visibleIds=new Set(visibleList.map(t=>t.id));
   const rows=[];
   let runningBalance=0;
