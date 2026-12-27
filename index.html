@@ -153,23 +153,10 @@ textarea{resize:vertical;min-height:65px}
     gap:6px;
   }
 
-  #printArea .print-logo{
-    width:30px;
-    height:30px;
-    border:1.5px solid #701F36;
-    border-radius:7px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#701F36;
-    font-size:14px;
-    font-weight:bold;
-  }
-
-  /* WARNA NAMA APLIKASI DI BAGIAN ATAS */
+  /* NAMA APLIKASI DI BAGIAN ATAS TANPA LOGO */
   #printArea .print-brand-name{
     color:#a47d2f!important;
-    font-size:9px;
+    font-size:10px;
     font-weight:bold;
     white-space:nowrap;
   }
@@ -270,26 +257,27 @@ textarea{resize:vertical;min-height:65px}
     padding-bottom:2px;
   }
 
-  /* IDENTITAS APLIKASI DI POJOK KIRI BAWAH */
+  /* IDENTITAS APLIKASI DI POJOK KANAN BAWAH */
   #printArea .print-footer{
     position:fixed;
     bottom:0;
-    left:0;
-    right:auto;
+    right:0;
+    left:auto;
     font-size:10px;
-    color:#777;
+    color:#777!important;
     font-weight:normal;
     white-space:nowrap;
+    text-align:right;
   }
 
   #printArea .print-footer strong{
     color:#a47d2f!important;
-    font-weight:normal;
+    font-weight:normal!important;
   }
 
   #printArea .print-footer span{
     color:#999!important;
-    font-weight:normal;
+    font-weight:normal!important;
   }
 
   #printArea tr{break-inside:avoid}
@@ -973,7 +961,6 @@ function printReport(type){
   area.innerHTML=`
     <div class="print-header">
       <div class="print-brand">
-        <div class="print-logo">CF</div>
         <div class="print-brand-name">CASWARI FINANCE</div>
       </div>
 
