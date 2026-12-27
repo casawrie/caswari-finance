@@ -81,48 +81,14 @@ textarea{resize:vertical;min-height:65px}
 .filter-actions{display:flex;gap:8px;flex-wrap:wrap}
 .list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}
 .list-head strong{font-size:15px}
-
-/* DAFTAR TRANSAKSI RINGKAS */
-.transaction{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:11px 12px;
-  margin-bottom:8px;
-}
-.tx-row{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  width:100%;
-}
-.tx-info{
-  flex:1;
-  min-width:0;
-  font-size:13px;
-  line-height:1.4;
-  overflow-wrap:anywhere;
-}
+.transaction{background:white;border:1px solid var(--border);border-radius:10px;padding:11px 12px;margin-bottom:8px}
+.tx-row{display:flex;align-items:center;gap:7px;width:100%}
+.tx-info{flex:1;min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
 .tx-date{color:var(--muted);font-size:11px}
 .tx-name{font-weight:normal;color:var(--ink)}
-.tx-amount{
-  font-weight:bold;
-  font-size:12px;
-  white-space:nowrap;
-  flex-shrink:0;
-}
-.tx-actions{
-  display:flex;
-  gap:5px;
-  flex-shrink:0;
-}
-.tx-actions button{
-  border:0;
-  border-radius:7px;
-  padding:6px 8px;
-  font-size:11px;
-  white-space:nowrap;
-}
+.tx-amount{font-weight:bold;font-size:12px;white-space:nowrap;flex-shrink:0}
+.tx-actions{display:flex;gap:5px;flex-shrink:0}
+.tx-actions button{border:0;border-radius:7px;padding:6px 8px;font-size:11px;white-space:nowrap}
 .tx-note{font-size:12px;color:#65545B;margin-top:6px}
 .search-row{margin-bottom:10px}
 .empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:13px}
@@ -139,8 +105,6 @@ textarea{resize:vertical;min-height:65px}
 .settings-box h3{font-size:15px;color:var(--primary);margin-top:0}
 .settings-buttons{display:flex;flex-wrap:wrap;gap:8px}
 .footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
-
-/* AREA CETAK */
 #printArea{display:none}
 
 @media(max-width:650px){
@@ -161,153 +125,69 @@ textarea{resize:vertical;min-height:65px}
   @page{size:A4 portrait;margin:12mm}
   body{background:white!important;color:#222!important}
   body>*:not(#printArea){display:none!important}
-
   #printArea{
-    display:block!important;
-    position:relative!important;
-    width:100%!important;
-    background:white!important;
-    color:#222!important;
-    font-family:Arial,sans-serif;
-    font-size:10px;
-    padding-bottom:20mm;
-    font-weight:normal;
+    display:block!important;position:relative!important;width:100%!important;
+    background:white!important;color:#222!important;font-family:Arial,sans-serif;
+    font-size:10px;padding-bottom:20mm;font-weight:normal;
   }
-
   #printArea .print-header{
-    display:grid;
-    grid-template-columns:1fr 2fr 1fr;
-    align-items:start;
-    margin-bottom:17px;
-    min-height:48px;
+    display:grid;grid-template-columns:1fr 2fr 1fr;align-items:start;
+    margin-bottom:17px;min-height:48px;
   }
-  #printArea .print-brand{
-    display:flex;
-    align-items:center;
-    gap:6px;
-  }
+  #printArea .print-brand{display:flex;align-items:center;gap:6px}
   #printArea .print-logo{
-    width:30px;
-    height:30px;
-    border:1.5px solid #701F36;
-    border-radius:7px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#701F36;
-    font-size:14px;
-    font-weight:bold;
+    width:30px;height:30px;border:1.5px solid #701F36;border-radius:7px;
+    display:flex;align-items:center;justify-content:center;color:#701F36;
+    font-size:14px;font-weight:bold;
   }
-  #printArea .print-brand-name{
-    color:#701F36;
-    font-size:9px;
-    font-weight:bold;
-    white-space:nowrap;
-  }
+  #printArea .print-brand-name{color:#701F36;font-size:9px;font-weight:bold;white-space:nowrap}
   #printArea .print-heading{text-align:center}
-  #printArea .print-heading h2{
-    margin:2px 0 6px;
-    font-size:15px;
-    font-weight:normal;
-    color:#222;
-    white-space:nowrap;
-  }
-  #printArea .print-heading p{
-    font-size:10px;
-    margin:3px 0;
-    font-weight:normal;
-  }
-
+  #printArea .print-heading h2{margin:2px 0 6px;font-size:15px;font-weight:normal;color:#222;white-space:nowrap}
+  #printArea .print-heading p{font-size:10px;margin:3px 0;font-weight:normal}
   #printArea .closing-summary{
-    text-align:left;
-    margin:0 0 7px;
-    font-size:10px;
-    font-weight:normal;
+    display:flex;flex-direction:column;gap:5px;
+    margin:0 0 10px;font-size:10px;font-weight:normal;
   }
-  #printArea .closing-summary .label{
-    display:inline-block;
-    min-width:78px;
+  #printArea .closing-summary .summary-item{
+    display:flex;justify-content:space-between;max-width:280px;
   }
-
-  #printArea table{
-    width:100%;
-    border-collapse:collapse;
-    table-layout:fixed;
-    font-size:9.5px;
-    margin-top:0;
+  #printArea .closing-summary .summary-label{min-width:125px}
+  #printArea .closing-summary .summary-balance{
+    border-top:1px solid #aaa;padding-top:5px;margin-top:2px;font-weight:bold;
   }
-  #printArea th{
-    background:#F2F2F2!important;
-    color:#222!important;
-    font-weight:bold;
-    text-align:left;
-  }
-  #printArea th,
-  #printArea td{
-    border:1px solid #aaa;
-    padding:6px 5px;
-    vertical-align:top;
-    font-weight:normal;
-    line-height:1.35;
+  #printArea table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9.5px;margin-top:0}
+  #printArea th{background:#F2F2F2!important;color:#222!important;font-weight:bold;text-align:left}
+  #printArea th,#printArea td{
+    border:1px solid #aaa;padding:6px 5px;vertical-align:top;
+    font-weight:normal;line-height:1.35;
   }
   #printArea th{font-weight:bold}
-  #printArea .col-date{width:17%}
-  #printArea .col-transaction{width:31%}
-  #printArea .col-money{width:17%}
-  #printArea .col-balance{width:18%}
+  #printArea .col-date{width:15%}
+  #printArea .col-transaction{width:28%}
+  #printArea .col-money{width:18%}
+  #printArea .col-balance{width:21%}
   #printArea .text-right{text-align:right}
-  #printArea .print-income{
-    color:#16A34A!important;
-    font-weight:normal!important;
-  }
-  #printArea .print-expense{
-    color:#DC2626!important;
-    font-weight:normal!important;
-  }
-  #printArea .balance-row td{
-    color:#222!important;
-    font-weight:normal!important;
-  }
-
+  #printArea .print-income{color:#16A34A!important;font-weight:normal!important}
+  #printArea .print-expense{color:#DC2626!important;font-weight:normal!important}
   #printArea .signature{
-    width:45%;
-    margin:28px 0 0 auto;
-    text-align:center;
-    font-size:10px;
-    line-height:1.5;
-    break-inside:avoid;
+    width:45%;margin:28px 0 0 auto;text-align:center;
+    font-size:10px;line-height:1.5;break-inside:avoid;
   }
   #printArea .signature-space{height:58px}
   #printArea .signature-name{
-    display:inline-block;
-    min-width:130px;
-    border-bottom:1px solid #777;
-    padding-bottom:2px;
+    display:inline-block;min-width:130px;border-bottom:1px solid #777;padding-bottom:2px;
   }
-
   #printArea .print-footer{
-    position:fixed;
-    bottom:0;
-    right:0;
-    font-size:9px;
-    color:#999;
-    white-space:nowrap;
+    position:fixed;bottom:0;right:0;font-size:9px;color:#999;white-space:nowrap;
   }
-  #printArea .print-footer strong{
-    color:#a47d2f!important;
-    font-weight:normal;
-  }
-  #printArea .print-footer span{
-    color:#999!important;
-    font-weight:normal;
-  }
+  #printArea .print-footer strong{color:#a47d2f!important;font-weight:normal}
+  #printArea .print-footer span{color:#999!important;font-weight:normal}
   #printArea tr{break-inside:avoid}
 }
 </style>
 </head>
 
 <body>
-
 <header class="app-header">
   <div class="header-top">
     <div class="brand">
@@ -344,7 +224,6 @@ textarea{resize:vertical;min-height:65px}
     <div class="card"><div class="stat-label">Total Pengeluaran</div><div class="stat-value red" id="statExpense">Rp 0</div></div>
     <div class="card"><div class="stat-label">Jumlah Transaksi</div><div class="stat-value purple" id="statCount">0</div></div>
   </div>
-
   <div class="card chart-card">
     <div class="section-title" style="margin-top:0">Grafik Keuangan</div>
     <div class="chart" id="monthlyChart"></div>
@@ -469,11 +348,20 @@ textarea{resize:vertical;min-height:65px}
       <h3>Pengaturan</h3>
       <button class="close-btn" onclick="closeModal('settingsModal')">✕</button>
     </div>
+
     <div class="card settings-box">
-      <h3>Nama Pengguna</h3>
-      <div class="field"><label>Nama pengguna</label><input id="usernameInput" placeholder="Masukkan nama pengguna"></div>
-      <button class="btn btn-primary" onclick="saveUsername()">Simpan Nama</button>
+      <h3>Identitas Pengguna</h3>
+      <div class="field">
+        <label>Nama pengguna</label>
+        <input id="usernameInput" placeholder="Masukkan nama pengguna">
+      </div>
+      <div class="field">
+        <label>Alamat / Lokasi</label>
+        <input id="addressInput" placeholder="Contoh: Tumpak, Lombok Tengah">
+      </div>
+      <button class="btn btn-primary" onclick="saveSettings()">Simpan Pengaturan</button>
     </div>
+
     <div class="card settings-box">
       <h3>Backup dan Restore Data</h3>
       <div class="settings-buttons">
@@ -493,6 +381,7 @@ textarea{resize:vertical;min-height:65px}
 <script>
 const DATA_KEY="caswariFinanceDataV1";
 const USER_KEY="caswariFinanceUsernameV1";
+const ADDRESS_KEY="caswariFinanceAddressV1";
 
 let data={transactions:[]};
 let activeFilter={income:null,expense:null};
@@ -500,13 +389,9 @@ let currentPage="home";
 
 function rupiah(n){
   return new Intl.NumberFormat("id-ID",{
-    style:"currency",
-    currency:"IDR",
-    maximumFractionDigits:0
+    style:"currency",currency:"IDR",maximumFractionDigits:0
   }).format(Number(n)||0);
 }
-
-/* FORMAT ANGKA DENGAN TITIK OTOMATIS */
 function formatNumber(value){
   const digits=String(value??"").replace(/\D/g,"");
   if(!digits)return "";
@@ -523,11 +408,15 @@ function setupAmountInput(){
     this.value=formatNumber(digits);
   });
 }
-
 function today(){
   const d=new Date();
   const offset=d.getTimezoneOffset();
   return new Date(d.getTime()-offset*60000).toISOString().slice(0,10);
+}
+function formatDate(date){
+  return new Date(date).toLocaleDateString("id-ID",{
+    day:"2-digit",month:"long",year:"numeric"
+  });
 }
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"']/g,c=>({
@@ -606,12 +495,8 @@ function showPage(page,button){
   if(page==="expense")renderExpense();
   if(page==="history")renderHistory();
 }
-function openModal(id){
-  document.getElementById(id).classList.add("show");
-}
-function closeModal(id){
-  document.getElementById(id).classList.remove("show");
-}
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
 function categories(type){
   return type==="income"
     ?["Gaji","Usaha","Penjualan","Bonus","Hadiah","Investasi","Lainnya"]
@@ -660,18 +545,15 @@ function saveTransaction(e){
     category:document.getElementById("txCategory").value,
     note:document.getElementById("txNote").value.trim()
   };
-
   if(!tx.date||!tx.category||tx.amount<=0){
     return alert("Lengkapi data transaksi dengan benar.");
   }
-
   if(id){
     const index=data.transactions.findIndex(x=>x.id===id);
     if(index>=0)data.transactions[index]=tx;
   }else{
     data.transactions.push(tx);
   }
-
   saveData();
   closeModal("transactionModal");
   refreshAll();
@@ -686,8 +568,6 @@ function deleteTransaction(id){
   saveData();
   refreshAll();
 }
-
-/* FORMAT BARIS DAFTAR TRANSAKSI */
 function transactionHTML(t){
   const income=t.type==="income";
   const dateText=t.date.split("-").reverse().join("-");
@@ -729,8 +609,7 @@ function renderIncome(){
   const filter=activeFilter.income||{};
   const q=document.getElementById("incomeSearch").value.toLowerCase();
   let list=sorted(dateFiltered(
-    data.transactions.filter(t=>t.type==="income"),
-    filter.from,filter.to
+    data.transactions.filter(t=>t.type==="income"),filter.from,filter.to
   ));
   list=list.filter(t=>(t.category+" "+t.note).toLowerCase().includes(q));
   const total=list.reduce((s,t)=>s+t.amount,0);
@@ -744,8 +623,7 @@ function renderExpense(){
   const filter=activeFilter.expense||{};
   const q=document.getElementById("expenseSearch").value.toLowerCase();
   let list=sorted(dateFiltered(
-    data.transactions.filter(t=>t.type==="expense"),
-    filter.from,filter.to
+    data.transactions.filter(t=>t.type==="expense"),filter.from,filter.to
   ));
   list=list.filter(t=>(t.category+" "+t.note).toLowerCase().includes(q));
   const total=list.reduce((s,t)=>s+t.amount,0);
@@ -811,20 +689,29 @@ function refreshAll(){
   renderExpense();
   renderHistory();
 }
+
+/* PENGATURAN NAMA DAN ALAMAT */
 function openSettings(){
   document.getElementById("usernameInput").value=localStorage.getItem(USER_KEY)||"";
+  document.getElementById("addressInput").value=localStorage.getItem(ADDRESS_KEY)||"";
   openModal("settingsModal");
 }
-function saveUsername(){
-  localStorage.setItem(USER_KEY,document.getElementById("usernameInput").value.trim());
-  alert("Nama pengguna berhasil disimpan.");
+function saveSettings(){
+  const username=document.getElementById("usernameInput").value.trim();
+  const address=document.getElementById("addressInput").value.trim();
+  localStorage.setItem(USER_KEY,username);
+  localStorage.setItem(ADDRESS_KEY,address);
+  alert("Nama pengguna dan alamat berhasil disimpan.");
 }
+
+/* BACKUP DAN RESTORE */
 function downloadBackup(){
   const backup={
     app:"CASWARI FINANCE",
     version:1,
     createdAt:new Date().toISOString(),
     username:localStorage.getItem(USER_KEY)||"",
+    address:localStorage.getItem(ADDRESS_KEY)||"",
     transactions:data.transactions
   };
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
@@ -845,6 +732,7 @@ function restoreBackup(e){
       const list=Array.isArray(backup)?backup:backup.transactions;
       if(!Array.isArray(list))throw new Error("Format tidak sesuai");
       if(!confirm("Restore akan mengganti data transaksi saat ini. Lanjutkan?"))return;
+
       data.transactions=list.map((x,i)=>({
         id:String(x.id||("TRX-"+(i+1))),
         type:normalizeType(x.type),
@@ -853,9 +741,14 @@ function restoreBackup(e){
         category:String(x.category||"Lainnya"),
         note:String(x.note||"")
       })).filter(x=>["income","expense"].includes(x.type));
+
       if(backup.username!==undefined){
         localStorage.setItem(USER_KEY,backup.username);
       }
+      if(backup.address!==undefined){
+        localStorage.setItem(ADDRESS_KEY,backup.address);
+      }
+
       saveData();
       refreshAll();
       alert("Data berhasil dipulihkan.");
@@ -880,6 +773,7 @@ function deleteAllData(){
 /* CETAK RIWAYAT TRANSAKSI */
 function printReport(type){
   const username=localStorage.getItem(USER_KEY)||"-";
+  const address=localStorage.getItem(ADDRESS_KEY)||"";
   let visibleList=[];
   let from="";
   let to="";
@@ -920,33 +814,30 @@ function printReport(type){
   visibleList=sortedAscending(visibleList);
 
   const allSorted=sortedAscending(data.transactions);
-  const earliest=allSorted.length?allSorted[0].date:"";
   const latest=allSorted.length?allSorted[allSorted.length-1].date:"";
-  const startDate=from||earliest;
   const endDate=to||latest;
 
-  /* Saldo awal sebelum periode laporan */
-  let openingBalance=0;
-  if(startDate){
-    data.transactions.forEach(t=>{
-      if(t.date<startDate){
-        openingBalance+=t.type==="income"?t.amount:-t.amount;
-      }
-    });
-  }
+  /* Ringkasan dihitung dari transaksi yang masuk dalam laporan */
+  const reportTotals=getTotals(visibleList);
 
-  /* Saldo berjalan dihitung dari semua transaksi,
-     bukan hanya transaksi yang sedang ditampilkan */
-  let runningBalance=openingBalance;
+  /* Saldo akhir dihitung dari seluruh transaksi sampai batas tanggal laporan.
+     Transaksi yang tersembunyi oleh filter tetap diperhitungkan. */
+  let closingBalance=0;
+  allSorted.forEach(t=>{
+    if(!endDate||t.date<=endDate){
+      closingBalance+=t.type==="income"?t.amount:-t.amount;
+    }
+  });
+
+  /* Saldo berjalan tetap menghitung seluruh transaksi secara kronologis.
+     Baris yang tampil mengikuti filter laporan. */
   const visibleIds=new Set(visibleList.map(t=>t.id));
   const rows=[];
+  let runningBalance=0;
 
-  const periodTransactions=allSorted.filter(t=>
-    (!startDate||t.date>=startDate)&&
-    (!endDate||t.date<=endDate)
-  );
+  allSorted.forEach(t=>{
+    if(endDate&&t.date>endDate)return;
 
-  periodTransactions.forEach(t=>{
     runningBalance+=t.type==="income"?t.amount:-t.amount;
 
     if(visibleIds.has(t.id)){
@@ -963,14 +854,16 @@ function printReport(type){
     }
   });
 
-  /* Saldo akhir adalah saldo setelah semua transaksi sampai batas periode */
-  const closingBalance=runningBalance;
-
   const old=document.getElementById("printArea");
   if(old)old.remove();
 
   const area=document.createElement("div");
   area.id="printArea";
+
+  const printDate=formatDate(today());
+  const signatureLocation=address
+    ?escapeHTML(address)+", "+printDate
+    :printDate;
 
   area.innerHTML=`
     <div class="print-header">
@@ -982,17 +875,25 @@ function printReport(type){
       <div class="print-heading">
         <h2>RIWAYAT TRANSAKSI</h2>
         <p>Nama pengguna: ${escapeHTML(username)}</p>
-        <p>Tanggal cetak: ${new Date().toLocaleDateString("id-ID",{
-          day:"2-digit",month:"long",year:"numeric"
-        })}</p>
+        <p>Tanggal cetak: ${printDate}</p>
       </div>
 
       <div></div>
     </div>
 
     <div class="closing-summary">
-      <span class="label">Saldo Akhir</span>:
-      <span>${rupiah(closingBalance)}</span>
+      <div class="summary-item">
+        <span class="summary-label">Total Pemasukan</span>
+        <span class="print-income">${rupiah(reportTotals.income)}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Total Pengeluaran</span>
+        <span class="print-expense">${rupiah(reportTotals.expense)}</span>
+      </div>
+      <div class="summary-item summary-balance">
+        <span class="summary-label">Saldo Akhir</span>
+        <span>${rupiah(closingBalance)}</span>
+      </div>
     </div>
 
     <table>
@@ -1006,14 +907,6 @@ function printReport(type){
         </tr>
       </thead>
       <tbody>
-        <tr class="balance-row">
-          <td></td>
-          <td>Saldo Awal</td>
-          <td></td>
-          <td></td>
-          <td class="text-right">${rupiah(openingBalance)}</td>
-        </tr>
-
         ${rows.length?rows.join(""):
           `<tr><td colspan="5" style="text-align:center">Tidak ada transaksi.</td></tr>`
         }
@@ -1021,9 +914,7 @@ function printReport(type){
     </table>
 
     <div class="signature">
-      <div>Mataram, ${new Date().toLocaleDateString("id-ID",{
-        day:"2-digit",month:"long",year:"numeric"
-      })}</div>
+      <div>${signatureLocation}</div>
       <div>Pengguna,</div>
       <div class="signature-space"></div>
       <div class="signature-name">${escapeHTML(username)}</div>
