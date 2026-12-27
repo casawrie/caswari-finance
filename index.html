@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -113,8 +112,8 @@ main{max-width:1100px;margin:auto;padding:10px 16px 35px}
 .chart-month{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;height:100%;justify-content:end}
 .bars{height:120px;display:flex;align-items:end;gap:4px}
 .bar{width:12px;border-radius:5px 5px 0 0;min-height:2px}
-.bar-income{background:#9B3E59}
-.bar-expense{background:#E9A0B2}
+.bar-income{background:var(--green)}
+.bar-expense{background:var(--red)}
 .chart-label{font-size:10px;color:var(--muted)}
 .legend{display:flex;justify-content:center;gap:18px;margin-top:12px;font-size:11px;color:var(--muted)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
@@ -179,6 +178,10 @@ textarea{resize:vertical;min-height:65px}
   text-align:center;color:var(--muted);
   font-size:11px;padding:18px;
 }
+
+/* AREA CETAK */
+#printArea{display:none}
+
 @media(max-width:650px){
   .grid{grid-template-columns:repeat(2,1fr);gap:9px}
   .stat-value{font-size:16px}
@@ -188,21 +191,102 @@ textarea{resize:vertical;min-height:65px}
   .filter-grid{gap:7px}
   .card{padding:12px}
 }
+
 @media print{
-  body{background:white}
-  .app-header,.nav,.no-print,.gear,.tx-actions{display:none!important}
-  main{max-width:none;padding:0}
-  .page{display:none!important}
-  .page.printing{display:block!important}
-  .card,.transaction{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
-  .print-heading{text-align:center;margin-bottom:20px}
-  .print-heading h2{margin-bottom:5px}
-  .print-heading p{font-size:12px;margin:5px}
-  .print-footer{
-    position:fixed;bottom:0;right:0;
-    font-size:10px;color:#999;
+  @page{margin:12mm}
+  body{
+    background:white!important;
+    color:#222!important;
   }
-  .print-footer strong{color:#a47d2f}
+
+  /* Sembunyikan seluruh aplikasi, cetak hanya laporan */
+  body>*:not(#printArea){
+    display:none!important;
+  }
+
+  #printArea{
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    background:white!important;
+    color:#222!important;
+    font-family:Arial,sans-serif;
+    font-size:11px;
+  }
+
+  #printArea .print-heading{
+    text-align:center;
+    margin-bottom:14px;
+  }
+  #printArea .print-heading h2{
+    margin:0 0 5px;
+    font-size:18px;
+    color:#222;
+  }
+  #printArea .print-heading strong{
+    font-size:13px;
+  }
+  #printArea .print-heading p{
+    font-size:10px;
+    margin:4px 0;
+  }
+  #printArea .print-summary{
+    margin:12px 0;
+    font-size:11px;
+    line-height:1.7;
+  }
+  #printArea .print-summary .income-total{
+    color:#16A34A!important;
+    font-weight:bold;
+  }
+  #printArea .print-summary .expense-total{
+    color:#DC2626!important;
+    font-weight:bold;
+  }
+  #printArea table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:10px;
+    margin-top:12px;
+  }
+  #printArea th{
+    background:#F2F2F2!important;
+    color:#222!important;
+    font-weight:bold;
+    text-align:left;
+  }
+  #printArea th,
+  #printArea td{
+    border:1px solid #aaa;
+    padding:5px 6px;
+    vertical-align:top;
+  }
+  #printArea .text-right{text-align:right}
+  #printArea .print-income{
+    color:#16A34A!important;
+    font-weight:bold;
+  }
+  #printArea .print-expense{
+    color:#DC2626!important;
+    font-weight:bold;
+  }
+  #printArea .print-footer{
+    position:fixed;
+    bottom:0;
+    right:0;
+    font-size:10px;
+    color:#999;
+    white-space:nowrap;
+  }
+  #printArea .print-footer strong{
+    color:#a47d2f!important;
+  }
+  #printArea .print-footer span{
+    color:#999!important;
+  }
+  #printArea tr{
+    break-inside:avoid;
+  }
 }
 </style>
 </head>
@@ -238,7 +322,6 @@ textarea{resize:vertical;min-height:65px}
 
 <main>
 
-<!-- BERANDA -->
 <section class="page active" id="page-home">
   <div class="page-title">Beranda</div>
   <div class="grid">
@@ -264,8 +347,8 @@ textarea{resize:vertical;min-height:65px}
     <div class="section-title" style="margin-top:0">Grafik Keuangan</div>
     <div class="chart" id="monthlyChart"></div>
     <div class="legend">
-      <span><i class="dot" style="background:#9B3E59"></i>Pemasukan</span>
-      <span><i class="dot" style="background:#E9A0B2"></i>Pengeluaran</span>
+      <span><i class="dot" style="background:#16A34A"></i>Pemasukan</span>
+      <span><i class="dot" style="background:#DC2626"></i>Pengeluaran</span>
     </div>
   </div>
 
@@ -275,7 +358,6 @@ textarea{resize:vertical;min-height:65px}
   </div>
 </section>
 
-<!-- PEMASUKAN -->
 <section class="page" id="page-income">
   <div class="page-title">Pemasukan</div>
   <div class="card filter-card no-print">
@@ -310,7 +392,6 @@ textarea{resize:vertical;min-height:65px}
   <div id="incomeList"></div>
 </section>
 
-<!-- PENGELUARAN -->
 <section class="page" id="page-expense">
   <div class="page-title">Pengeluaran</div>
   <div class="card filter-card no-print">
@@ -345,7 +426,6 @@ textarea{resize:vertical;min-height:65px}
   <div id="expenseList"></div>
 </section>
 
-<!-- RIWAYAT -->
 <section class="page" id="page-history">
   <div class="page-title">Riwayat Transaksi</div>
   <div class="card no-print">
@@ -393,7 +473,6 @@ textarea{resize:vertical;min-height:65px}
 <div class="footer">CASWARI FINANCE</div>
 </main>
 
-<!-- POPUP TRANSAKSI -->
 <div class="modal" id="transactionModal">
   <div class="modal-box">
     <div class="modal-head">
@@ -429,7 +508,6 @@ textarea{resize:vertical;min-height:65px}
   </div>
 </div>
 
-<!-- PENGATURAN -->
 <div class="modal" id="settingsModal">
   <div class="modal-box">
     <div class="modal-head">
@@ -794,72 +872,127 @@ function deleteAllData(){
   alert("Semua transaksi telah dihapus.");
   closeModal("settingsModal");
 }
+
+/* CETAK LAPORAN: SATU TABEL SAJA */
 function printReport(type){
   const username=localStorage.getItem(USER_KEY)||"-";
-  let list=[],title="";
+  let list=[];
+  let title="";
+
   if(type==="income"){
     const f=activeFilter.income||{};
-    list=sorted(dateFiltered(data.transactions.filter(t=>t.type==="income"),f.from,f.to));
+    const q=document.getElementById("incomeSearch").value.toLowerCase();
+    list=sorted(dateFiltered(
+      data.transactions.filter(t=>t.type==="income"),f.from,f.to
+    ));
+    list=list.filter(t=>(t.category+" "+t.note).toLowerCase().includes(q));
     title="LAPORAN PEMASUKAN";
+
   }else if(type==="expense"){
     const f=activeFilter.expense||{};
-    list=sorted(dateFiltered(data.transactions.filter(t=>t.type==="expense"),f.from,f.to));
+    const q=document.getElementById("expenseSearch").value.toLowerCase();
+    list=sorted(dateFiltered(
+      data.transactions.filter(t=>t.type==="expense"),f.from,f.to
+    ));
+    list=list.filter(t=>(t.category+" "+t.note).toLowerCase().includes(q));
     title="LAPORAN PENGELUARAN";
+
   }else{
     const from=document.getElementById("historyFrom").value;
     const to=document.getElementById("historyTo").value;
     const typeFilter=document.getElementById("historyType").value;
+    const q=document.getElementById("historySearch").value.toLowerCase();
+
     list=sorted(dateFiltered(data.transactions,from,to));
-    if(typeFilter!=="all")list=list.filter(t=>t.type===typeFilter);
+    if(typeFilter!=="all"){
+      list=list.filter(t=>t.type===typeFilter);
+    }
+    list=list.filter(t=>(t.category+" "+t.note).toLowerCase().includes(q));
     title="RIWAYAT TRANSAKSI";
   }
+
   const totals=getTotals(list);
-  const page=document.getElementById("page-"+type);
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("printing"));
-  page.classList.add("printing");
+
+  /* Bersihkan area cetak lama jika masih ada */
   const old=document.getElementById("printArea");
   if(old)old.remove();
+
   const area=document.createElement("div");
   area.id="printArea";
+
   area.innerHTML=`
     <div class="print-heading">
       <h2>CASWARI FINANCE</h2>
       <strong>${title}</strong>
       <p>Nama Pengguna: ${escapeHTML(username)}</p>
-      <p>Tanggal Cetak: ${new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"})}</p>
+      <p>Tanggal Cetak: ${new Date().toLocaleDateString("id-ID",{
+        day:"2-digit",month:"long",year:"numeric"
+      })}</p>
     </div>
-    <p>Total Pemasukan: <strong>${rupiah(totals.income)}</strong></p>
-    <p>Total Pengeluaran: <strong>${rupiah(totals.expense)}</strong></p>
-    <p>Total Saldo: <strong>${rupiah(totals.balance)}</strong></p>
-    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:18px">
-      <thead><tr>
-        <th style="border:1px solid #aaa;padding:8px">Tanggal</th>
-        <th style="border:1px solid #aaa;padding:8px">Jenis</th>
-        <th style="border:1px solid #aaa;padding:8px">Kategori</th>
-        <th style="border:1px solid #aaa;padding:8px">Keterangan</th>
-        <th style="border:1px solid #aaa;padding:8px;text-align:right">Nominal</th>
-      </tr></thead>
-      <tbody>${list.map(t=>`<tr>
-        <td style="border:1px solid #aaa;padding:7px">${escapeHTML(t.date)}</td>
-        <td style="border:1px solid #aaa;padding:7px">${t.type==="income"?"Pemasukan":"Pengeluaran"}</td>
-        <td style="border:1px solid #aaa;padding:7px">${escapeHTML(t.category)}</td>
-        <td style="border:1px solid #aaa;padding:7px">${escapeHTML(t.note)}</td>
-        <td style="border:1px solid #aaa;padding:7px;text-align:right">${rupiah(t.amount)}</td>
-      </tr>`).join("")}</tbody>
+
+    <div class="print-summary">
+      <div>Total Pemasukan:
+        <span class="income-total">${rupiah(totals.income)}</span>
+      </div>
+      <div>Total Pengeluaran:
+        <span class="expense-total">${rupiah(totals.expense)}</span>
+      </div>
+      <div>Total Saldo:
+        <strong>${rupiah(totals.balance)}</strong>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Tanggal</th>
+          <th>Jenis</th>
+          <th>Kategori</th>
+          <th>Keterangan</th>
+          <th class="text-right">Nominal</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.length?list.map(t=>{
+          const isIncome=t.type==="income";
+          return `<tr>
+            <td>${escapeHTML(t.date.split("-").reverse().join("-"))}</td>
+            <td class="${isIncome?"print-income":"print-expense"}">
+              ${isIncome?"Pemasukan":"Pengeluaran"}
+            </td>
+            <td>${escapeHTML(t.category)}</td>
+            <td>${escapeHTML(t.note||"-")}</td>
+            <td class="text-right ${isIncome?"print-income":"print-expense"}">
+              ${isIncome?"+ ":"− "}${rupiah(t.amount)}
+            </td>
+          </tr>`;
+        }).join(""):`<tr>
+          <td colspan="5" style="text-align:center">Tidak ada transaksi.</td>
+        </tr>`}
+      </tbody>
     </table>
-    <div class="print-footer"><strong>CASWARI FINANCE</strong> | <span>${escapeHTML(username)}</span></div>
+
+    <div class="print-footer">
+      <strong>CASWARI FINANCE</strong> |
+      <span>${escapeHTML(username)}</span>
+    </div>
   `;
-  page.appendChild(area);
+
+  /* Area cetak diletakkan langsung di body agar laporan lain tidak ikut tercetak */
+  document.body.appendChild(area);
+
   window.print();
+
+  /* Hapus area cetak setelah dialog cetak ditutup */
   area.remove();
-  page.classList.remove("printing");
-  showPage(type==="income"?"income":type==="expense"?"expense": "history");
 }
+
 document.querySelectorAll(".modal").forEach(modal=>{
   modal.addEventListener("click",e=>{
     if(e.target===modal)modal.classList.remove("show");
   });
 });
+
 loadData();
 refreshAll();
 </script>
